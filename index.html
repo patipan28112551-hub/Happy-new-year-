@@ -22,6 +22,7 @@
       position: relative;
     }
 
+    /* พื้นหลังอิโมจิร่วง */
     .falling-layer {
       position: fixed;
       inset: 0;
@@ -39,34 +40,159 @@
     }
 
     @keyframes fallDown {
-      0% {
-        transform: translateY(-40px) rotate(0deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: 0.95;
-      }
-      90% {
-        opacity: 0.95;
-      }
-      100% {
-        transform: translateY(105vh) rotate(360deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.95; }
+      90% { opacity: 0.95; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
     }
 
+    /* ฉากหน้าแรก: ซองจดหมาย */
+    .intro-stage {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .intro-stage.hide {
+      opacity: 0;
+      transform: scale(0.85) translateY(-20px);
+      pointer-events: none;
+      display: none;
+    }
+
+    .intro-title {
+      font-size: 1.2rem;
+      color: #b51763;
+      font-weight: 600;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+    }
+
+    .envelope-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .envelope {
+      position: relative;
+      width: 260px;
+      height: 170px;
+      background: #fff0f6;
+      border-radius: 12px;
+      box-shadow: 0 16px 38px rgba(216, 77, 138, 0.25);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-btn:hover .envelope,
+    .envelope-btn:active .envelope {
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    /* ฝาซองสามเหลี่ยม */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 128px solid transparent;
+      border-right: 128px solid transparent;
+      border-top: 96px solid #f7c6db;
+      transform-origin: top;
+      transition: transform 0.55s ease;
+      z-index: 2;
+      filter: drop-shadow(0 3px 4px rgba(181, 23, 99, 0.1));
+    }
+
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    /* ตัวซองด้านล่าง */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: linear-gradient(165deg, rgba(255,255,255,0.6), rgba(248,187,208,0.35));
+      z-index: 1;
+    }
+
+    /* ตราหัวใจตรงกลางซอง */
+    .seal {
+      position: relative;
+      z-index: 3;
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #ff7eb3, #ff4d8d);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      box-shadow: 0 6px 18px rgba(255, 77, 141, 0.38);
+      border: 3px solid #ffffff;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .tap-hint {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      color: #a61b5d;
+      background: rgba(255, 255, 255, 0.78);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid #f7c6db;
+      animation: floatHint 2s ease-in-out infinite;
+    }
+
+    @keyframes floatHint {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* หน้าการ์ดข้อความ */
     .card {
+      display: none;
       position: relative;
       z-index: 2;
       max-width: 440px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(12px);
       border: 2px solid #ffffff;
-      box-shadow: 0 18px 45px rgba(216, 77, 138, 0.16);
+      box-shadow: 0 18px 45px rgba(216, 77, 138, 0.18);
       border-radius: 28px;
       padding: 34px 24px;
       text-align: center;
+      opacity: 0;
+      transform: translateY(28px) scale(0.95);
+    }
+
+    .card.show {
+      display: block;
+      animation: cardPopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardPopIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .top-emoji {
@@ -104,7 +230,7 @@
       box-shadow: 0 6px 20px rgba(244, 143, 177, 0.12);
     }
 
-    button {
+    .action-btn {
       background: linear-gradient(135deg, #ff7eb3, #ff4d8d);
       color: #ffffff;
       border: none;
@@ -117,7 +243,7 @@
       transition: transform 0.15s ease;
     }
 
-    button:hover {
+    .action-btn:hover {
       transform: translateY(-2px);
     }
 
@@ -137,7 +263,23 @@
 <body>
   <div class="falling-layer" id="fallingLayer"></div>
 
-  <main class="card">
+  <!-- หน้าเปิดซองจดหมาย -->
+  <section class="intro-stage" id="introStage">
+    <div class="intro-title">มีจดหมายปีใหม่ถึงพี่เหมย 🌷</div>
+    <button type="button" class="envelope-btn" onclick="openEnvelope()" aria-label="เปิดซองจดหมาย">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+        <div class="seal">💓</div>
+      </div>
+    </button>
+    <div>
+      <span class="tap-hint">แตะที่ซองจดหมายเพื่อเปิดอ่าน</span>
+    </div>
+  </section>
+
+  <!-- หน้าการ์ดข้อความ -->
+  <main class="card" id="cardStage">
     <div class="top-emoji">💓🌷💓</div>
     <div class="tag">HAPPY NEW YEAR</div>
     <h1>สวัสดีปีใหม่นะพี่เหมย</h1>
@@ -146,13 +288,14 @@
       สวัสดีปีใหม่นะพี่เหมยคนแรกของปีของเป็ด เป็ดรักพี่เหมยมากมากเลยนะ อยากอยู่ด้วยทุกวันคุยกันทุกวันเลย ปีใหม่นี้พรทุกพรเป็ดให้พี่เหมยหมดเลยย ยิ้มเยอะๆนะเป็ดชอบเวลาพี่เหมยยิ้มมาก รักพี่เหมยนะครับ💓🌷
     </div>
 
-    <button type="button" onclick="toggleExtra()">กดดูข้อความเพิ่มเติม</button>
+    <button type="button" class="action-btn" onclick="toggleExtra()">กดดูข้อความเพิ่มเติม</button>
     <div class="extra" id="extraBox">
       ขอให้เป็นปีที่สดใสและใจดีกับพี่เหมยในทุกๆ วันเลยนะ 💓🌷
     </div>
   </main>
 
   <script>
+    // สร้างอิโมจิร่วง
     const emojis = ["💓", "🌷"];
     const layer = document.getElementById("fallingLayer");
     const count = 24;
@@ -168,6 +311,21 @@
       layer.appendChild(span);
     }
 
+    // ฟังก์ชันเปิดซองจดหมาย
+    function openEnvelope() {
+      const envelope = document.getElementById("envelope");
+      const introStage = document.getElementById("introStage");
+      const cardStage = document.getElementById("cardStage");
+
+      envelope.classList.add("open");
+
+      setTimeout(() => {
+        introStage.classList.add("hide");
+        cardStage.classList.add("show");
+      }, 550);
+    }
+
+    // ฟังก์ชันเปิดข้อความเพิ่มเติม
     function toggleExtra() {
       const box = document.getElementById("extraBox");
       box.style.display = box.style.display === "block" ? "none" : "block";
