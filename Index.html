@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สวัสดีปีใหม่พี่เหมย</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Prompt", "Sarabun", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(155deg, #fff8fb 0%, #ffe4ef 45%, #f8bbd0 100%);
+      color: #6d214f;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .falling-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .falling-item {
+      position: absolute;
+      top: -40px;
+      user-select: none;
+      animation: fallDown linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.95;
+      }
+      90% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      border: 2px solid #ffffff;
+      box-shadow: 0 18px 45px rgba(216, 77, 138, 0.16);
+      border-radius: 28px;
+      padding: 34px 24px;
+      text-align: center;
+    }
+
+    .top-emoji {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fff0f6;
+      color: #c22574;
+      border: 1px solid #f7c6db;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 6px 0 16px;
+      font-size: 1.85rem;
+      color: #b51763;
+    }
+
+    .message {
+      background: #ffffff;
+      border: 1px solid #fce4ec;
+      border-radius: 20px;
+      padding: 20px 18px;
+      line-height: 1.85;
+      font-size: 1.02rem;
+      color: #5c1d45;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(244, 143, 177, 0.12);
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff7eb3, #ff4d8d);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 141, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .extra {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fff5f9;
+      border: 1px dashed #f48fb1;
+      color: #a61b5d;
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="falling-layer" id="fallingLayer"></div>
+
+  <main class="card">
+    <div class="top-emoji">💓🌷💓</div>
+    <div class="tag">HAPPY NEW YEAR</div>
+    <h1>สวัสดีปีใหม่นะพี่เหมย</h1>
+
+    <div class="message">
+      สวัสดีปีใหม่นะพี่เหมยคนแรกของปีของเป็ด เป็ดรักพี่เหมยมากมากเลยนะ อยากอยู่ด้วยทุกวันคุยกันทุกวันเลย ปีใหม่นี้พรทุกพรเป็ดให้พี่เหมยหมดเลยย ยิ้มเยอะๆนะเป็ดชอบเวลาพี่เหมยยิ้มมาก รักพี่เหมยนะครับ💓🌷
+    </div>
+
+    <button type="button" onclick="toggleExtra()">กดดูข้อความเพิ่มเติม</button>
+    <div class="extra" id="extraBox">
+      ขอให้เป็นปีที่สดใสและใจดีกับพี่เหมยในทุกๆ วันเลยนะ 💓🌷
+    </div>
+  </main>
+
+  <script>
+    const emojis = ["💓", "🌷"];
+    const layer = document.getElementById("fallingLayer");
+    const count = 24;
+
+    for (let i = 0; i < count; i++) {
+      const span = document.createElement("span");
+      span.className = "falling-item";
+      span.textContent = emojis[i % emojis.length];
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.fontSize = (18 + Math.random() * 14) + "px";
+      span.style.animationDuration = (5 + Math.random() * 6) + "s";
+      span.style.animationDelay = (Math.random() * 6) + "s";
+      layer.appendChild(span);
+    }
+
+    function toggleExtra() {
+      const box = document.getElementById("extraBox");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+  </script>
+</body>
+</html>
