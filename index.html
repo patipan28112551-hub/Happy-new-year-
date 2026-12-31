@@ -62,7 +62,7 @@
     }
 
     .intro-title {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       color: #b51763;
       font-weight: 600;
       margin-bottom: 18px;
@@ -226,37 +226,7 @@
       line-height: 1.85;
       font-size: 1.02rem;
       color: #5c1d45;
-      margin-bottom: 22px;
       box-shadow: 0 6px 20px rgba(244, 143, 177, 0.12);
-    }
-
-    .action-btn {
-      background: linear-gradient(135deg, #ff7eb3, #ff4d8d);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 24px;
-      font-size: 0.98rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255, 77, 141, 0.28);
-      transition: transform 0.15s ease;
-    }
-
-    .action-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .extra {
-      display: none;
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: #fff5f9;
-      border: 1px dashed #f48fb1;
-      color: #a61b5d;
-      font-size: 0.96rem;
-      line-height: 1.7;
     }
   </style>
 </head>
@@ -265,7 +235,7 @@
 
   <!-- หน้าเปิดซองจดหมาย -->
   <section class="intro-stage" id="introStage">
-    <div class="intro-title">มีจดหมายปีใหม่ถึงพี่เหมย 🌷</div>
+    <div class="intro-title">เป็ดมีอะไรจะบอก🦢</div>
     <button type="button" class="envelope-btn" onclick="openEnvelope()" aria-label="เปิดซองจดหมาย">
       <div class="envelope" id="envelope">
         <div class="envelope-flap"></div>
@@ -286,11 +256,6 @@
 
     <div class="message">
       สวัสดีปีใหม่นะพี่เหมยคนแรกของปีของเป็ด เป็ดรักพี่เหมยมากมากเลยนะ อยากอยู่ด้วยทุกวันคุยกันทุกวันเลย ปีใหม่นี้พรทุกพรเป็ดให้พี่เหมยหมดเลยย ยิ้มเยอะๆนะเป็ดชอบเวลาพี่เหมยยิ้มมาก รักพี่เหมยนะครับ💓🌷
-    </div>
-
-    <button type="button" class="action-btn" onclick="toggleExtra()">กดดูข้อความเพิ่มเติม</button>
-    <div class="extra" id="extraBox">
-      ขอให้เป็นปีที่สดใสและใจดีกับพี่เหมยในทุกๆ วันเลยนะ 💓🌷
     </div>
   </main>
 
@@ -323,12 +288,6 @@
         introStage.classList.add("hide");
         cardStage.classList.add("show");
       }, 550);
-    }
-
-    // ฟังก์ชันเปิดข้อความเพิ่มเติม
-    function toggleExtra() {
-      const box = document.getElementById("extraBox");
-      box.style.display = box.style.display === "block" ? "none" : "block";
     }
   </script>
 </body>
