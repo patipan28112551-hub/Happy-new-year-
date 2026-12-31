@@ -234,6 +234,73 @@
       color: #5c1d45;
       box-shadow: 0 6px 20px rgba(244, 143, 177, 0.12);
     }
+
+    /* ส่วนปุ่มตัวเลือกหลังอ่านจดหมาย */
+    .choice-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed #f7c6db;
+    }
+
+    .choice-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #b51763;
+      margin-bottom: 14px;
+    }
+
+    .choice-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      min-height: 60px;
+    }
+
+    .btn-love {
+      background: linear-gradient(135deg, #ff7eb3, #ff4d8d);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 141, 0.3);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), padding 0.25s ease, font-size 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-love:active {
+      transform: scale(0.96);
+    }
+
+    .btn-no {
+      background: #f5f0f2;
+      color: #9e7b8a;
+      border: 1px solid #e3cdd6;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      cursor: not-allowed;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .love-reply {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: #fff0f6;
+      border: 1px solid #f7c6db;
+      color: #b51763;
+      font-weight: 600;
+      font-size: 1rem;
+      animation: cardPopIn 0.4s ease forwards;
+    }
   </style>
 </head>
 <body>
@@ -259,32 +326,22 @@
     <div class="art-box" aria-hidden="true">
       <!-- การ์ตูนผู้หญิงหน้าหมวยกับน้องเป็ด (SVG) -->
       <svg viewBox="0 0 220 140" width="100%" xmlns="http://www.w3.org/2000/svg">
-        <!-- พื้นหญ้า/พรมชมพูอ่อน -->
         <ellipse cx="110" cy="126" rx="88" ry="11" fill="#ffd9e8"/>
 
         <!-- ตัวการ์ตูนผู้หญิงหน้าหมวย (ซ้าย) -->
         <g transform="translate(8, 2)">
-          <!-- ผมด้านหลัง -->
           <path d="M40 54 C36 28, 56 14, 76 14 C96 14, 116 28, 112 54 L116 96 C100 102, 52 102, 36 96 Z" fill="#2d242a"/>
-          <!-- ชุดเดรสสีชมพู -->
           <path d="M48 92 C48 80, 104 80, 104 92 L110 124 L42 124 Z" fill="#ff85b3"/>
           <path d="M64 84 L76 96 L88 84" fill="#fff5f9"/>
-          <!-- คอ -->
           <rect x="70" y="76" width="12" height="10" rx="4" fill="#ffe1d6"/>
-          <!-- ใบหน้า -->
           <ellipse cx="76" cy="57" rx="28" ry="26" fill="#ffe8df"/>
-          <!-- ผมหน้าม้า -->
           <path d="M47 48 C50 25, 102 25, 105 48 C98 40, 90 42, 84 48 C79 40, 71 40, 65 48 C59 41, 52 41, 47 48 Z" fill="#2d242a"/>
-          <!-- กิ๊บติดผมดอกทิวลิปเล็กๆ -->
           <circle cx="96" cy="36" r="5" fill="#ff5c93"/>
           <circle cx="96" cy="36" r="2" fill="#fff5f9"/>
-          <!-- ตายิ้มหมวยๆ -->
           <path d="M58 58 Q64 52 70 58" stroke="#3b2f36" stroke-width="3" stroke-linecap="round" fill="none"/>
           <path d="M82 58 Q88 52 94 58" stroke="#3b2f36" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <!-- แก้มชมพู -->
           <ellipse cx="56" cy="65" rx="6" ry="3.5" fill="#ffb3c6" opacity="0.8"/>
           <ellipse cx="96" cy="65" rx="6" ry="3.5" fill="#ffb3c6" opacity="0.8"/>
-          <!-- ปากยิ้ม -->
           <path d="M70 67 Q76 74 82 67" stroke="#d84d8a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
         </g>
 
@@ -293,24 +350,16 @@
 
         <!-- น้องเป็ดสีขาวน่ารัก (ขวา) -->
         <g transform="translate(118, 22)">
-          <!-- เท้าเป็ด -->
           <ellipse cx="42" cy="100" rx="8" ry="4" fill="#ffb703"/>
           <ellipse cx="58" cy="100" rx="8" ry="4" fill="#ffb703"/>
-          <!-- ตัวเป็ด -->
           <ellipse cx="50" cy="80" rx="26" ry="22" fill="#ffffff" stroke="#f7d6e4" stroke-width="2"/>
-          <!-- ปีกเล็กๆ -->
           <path d="M62 76 C73 74, 76 86, 65 90" fill="#fff0f6" stroke="#f7d6e4" stroke-width="2"/>
-          <!-- หัวเป็ด -->
           <circle cx="44" cy="48" r="20" fill="#ffffff" stroke="#f7d6e4" stroke-width="2"/>
-          <!-- ผ้าพันคอชมพูเล็กๆ -->
           <path d="M30 63 Q44 70 58 63" stroke="#ff7eb3" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <!-- ตาเป็ด -->
           <circle cx="38" cy="44" r="3" fill="#2d242a"/>
           <circle cx="50" cy="44" r="3" fill="#2d242a"/>
-          <!-- แก้มเป็ด -->
           <ellipse cx="32" cy="50" rx="4" ry="2.2" fill="#ffb3c6"/>
           <ellipse cx="56" cy="50" rx="4" ry="2.2" fill="#ffb3c6"/>
-          <!-- ปากเป็ด -->
           <ellipse cx="44" cy="52" rx="7" ry="4" fill="#ffb703"/>
         </g>
       </svg>
@@ -322,6 +371,22 @@
     <div class="message">
       สวัสดีปีใหม่นะพี่เหมยคนแรกของปีของเป็ด เป็ดรักพี่เหมยมากมากเลยนะ อยากอยู่ด้วยทุกวันคุยกันทุกวันเลย ปีใหม่นี้พรทุกพรเป็ดให้พี่เหมยหมดเลยย ยิ้มเยอะๆนะเป็ดชอบเวลาพี่เหมยยิ้มมาก รักพี่เหมยนะครับ💓🌷
     </div>
+
+    <!-- ส่วนปุ่มเลือกหลังอ่านจดหมาย -->
+    <section class="choice-section">
+      <div class="choice-title">พี่เหมยรักเป็ดไหมครับ 💓</div>
+      <div class="choice-buttons">
+        <button type="button" class="btn-love" id="loveBtn" onclick="chooseLove()">
+          รักเป็ดเหมือนกันนะ 💓
+        </button>
+        <button type="button" class="btn-no" id="noBtn" onclick="dodgeNo()" ontouchstart="dodgeNo()">
+          ไม่รัก
+        </button>
+      </div>
+      <div class="love-reply" id="loveReply">
+        เย้! เป็ดก็รักพี่เหมยมากมากเลยนะครับ 💓🌷
+      </div>
+    </section>
   </main>
 
   <script>
@@ -353,6 +418,44 @@
         introStage.classList.add("hide");
         cardStage.classList.add("show");
       }, 550);
+    }
+
+    // ลูกเล่นปุ่ม "รักเป็ดเหมือนกันนะ" ขยายใหญ่ขึ้น และปุ่ม "ไม่รัก" เลือกไม่ได้
+    let loveScale = 1;
+    let noTries = 0;
+
+    function dodgeNo() {
+      const noBtn = document.getElementById("noBtn");
+      const loveBtn = document.getElementById("loveBtn");
+
+      noTries++;
+
+      // ขยายปุ่มรักเป็ดขึ้นเรื่อยๆ (จำกัดไม่ให้ล้นจอเกินไป)
+      if (loveScale < 1.8) {
+        loveScale += 0.16;
+        loveBtn.style.transform = `scale(${loveScale})`;
+      }
+
+      // ขยับปุ่มไม่รักหนีแบบสุ่ม
+      const randomX = (Math.random() - 0.5) * 140;
+      const randomY = (Math.random() - 0.5) * 50;
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+      // ค่อยๆ จางลงถ้าพยายามกดหลายครั้ง
+      if (noTries >= 5) {
+        noBtn.style.opacity = "0.35";
+      }
+    }
+
+    function chooseLove() {
+      const loveBtn = document.getElementById("loveBtn");
+      const noBtn = document.getElementById("noBtn");
+      const reply = document.getElementById("loveReply");
+
+      // ขยายปุ่มรักเป็ดให้เด่นและซ่อนปุ่มไม่รัก
+      loveBtn.style.transform = "scale(1.18)";
+      noBtn.style.display = "none";
+      reply.style.display = "block";
     }
   </script>
 </body>
